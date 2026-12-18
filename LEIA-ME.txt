@@ -1,0 +1,14 @@
+INVASÃO ALIEN: ÚLTIMA ESPERANÇA (PWA)
+
+Arquivos: index.html, manifest.webmanifest, sw.js e a pasta icons.
+
+COMO USAR
+1. Hospede a pasta inteira em um endereço HTTPS (GitHub Pages, Netlify, Cloudflare Pages, Vercel...).
+   Para testar no computador: dentro da pasta, rode "python3 -m http.server 8000"
+   e abra http://localhost:8000 (localhost também funciona para PWA).
+2. Abra o endereço no Chrome/Edge (Android ou computador) e use "Instalar app".
+   No iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+3. Depois da primeira visita o jogo funciona offline.
+
+ATUALIZAR: ao mudar o jogo, troque o V='ultima-esperanca-v1' em sw.js por v2, v3...
+OBS: abrir o index.html com duplo clique funciona como jogo, mas a instalação e o offline exigem http/https.
