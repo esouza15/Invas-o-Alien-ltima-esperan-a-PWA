@@ -10,5 +10,11 @@ COMO USAR
    No iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
 3. Depois da primeira visita o jogo funciona offline.
 
-ATUALIZAR: ao mudar o jogo, troque o V='ultima-esperanca-v1' em sw.js por v2, v3...
+TELA CHEIA E HORIZONTAL
+- Android (Chrome), app instalado: abre em tela cheia e travado na horizontal (manifest "orientation": "landscape").
+- Android (Chrome), sem instalar: no primeiro toque o jogo pede tela cheia e tenta travar na horizontal.
+- iPhone/iPad: o Safari não trava a rotação. Em retrato aparece o aviso "Gire o aparelho para jogar na horizontal".
+- Computador: nada muda (sem aviso, sem tela cheia automática).
+
+ATUALIZAR: ao mudar o jogo, aumente o número em V='ultima-esperanca-v3' no sw.js (v4, v5...).
 OBS: abrir o index.html com duplo clique funciona como jogo, mas a instalação e o offline exigem http/https.

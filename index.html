@@ -21,12 +21,19 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;oversc
 #pad span{position:absolute;color:#ffb000;font-size:24px;pointer-events:none;line-height:1}
 #fire{width:120px;height:120px;border-radius:50%;font:bold 22px monospace;background:#ffb000;color:#1b1640;border:0;border-bottom:8px solid #a66d00;margin:0;touch-action:none}
 #fire:active{transform:translateY(4px);border-bottom-width:4px}
-@media (orientation:landscape) and (max-height:520px){canvas{height:100vh;height:100dvh;width:auto;max-width:none;aspect-ratio:8/5;display:block;margin:0 auto}
-#ctl{position:fixed;left:0;right:0;bottom:0;max-width:none;padding:0 24px 14px;pointer-events:none}#ctl>*{pointer-events:auto;opacity:.6}
+#gire{display:none;position:fixed;inset:0;z-index:99;background:#1b1640;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;font-weight:bold;color:#ffb000}
+#gire i{font-style:normal;font-size:64px;display:block;animation:giro 2.4s ease-in-out infinite}
+@keyframes giro{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#gire i{animation:none;transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#gire{display:flex}}
+@media (orientation:landscape) and (max-height:520px){:root{padding:0}html,body{height:100%;overflow:hidden}
+canvas{height:100vh;height:100dvh;width:auto;max-width:none;aspect-ratio:8/5;display:block;margin:0 auto}
+#ctl{position:fixed;left:0;right:0;bottom:0;max-width:none;padding:0 calc(24px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(24px + env(safe-area-inset-left,0px));pointer-events:none}#ctl>*{pointer-events:auto;opacity:.6}
 #pad{width:130px;height:130px}#fire{width:100px;height:100px}
 p{position:fixed;bottom:4px;left:24%;right:24%;margin:0;min-height:0;font-size:12px;background:#140c2ecc;pointer-events:none}
-label{position:fixed;top:4px;right:8px;margin:0!important;font-size:12px}}
+label{position:fixed;top:4px;right:calc(8px + env(safe-area-inset-right,0px));margin:0!important;font-size:12px}}
 </style></head><body>
+<div id="gire" role="alert"><i>📱</i><div>Gire o aparelho para jogar na horizontal</div></div>
 <canvas id="c" width="320" height="200"></canvas>
 <p id="m" aria-live="polite"></p>
 <div id="ctl"><div id="pad"><span style="top:6px;left:50%;margin-left:-10px">▲</span><span style="bottom:6px;left:50%;margin-left:-10px">▼</span><span style="left:8px;top:50%;margin-top:-12px">◀</span><span style="right:8px;top:50%;margin-top:-12px">▶</span></div><button id="fire" data-k=" ">AÇÃO</button></div>
@@ -168,7 +175,13 @@ function tocar(){const [ms,baixo,mel]=musicas[fase-1],i=passo++%32;
   if(i%4==0)nota(31,.09,'sine',.25);
   if(i%8==4)nota(105,.04,'sawtooth',.025)}
  setTimeout(tocar,ms)}
-function down(k){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();tocar()}}
+// Celular/tablet: no primeiro toque pede tela cheia e trava a orientação na horizontal
+// (a trava só funciona em Chrome/Android; o iPhone ignora e usa o aviso "gire o aparelho")
+let telaOk=0;
+function tela(){if(telaOk||!matchMedia('(pointer:coarse)').matches)return;telaOk=1;
+ const trava=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},d=document.documentElement;
+ if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:'hide'}).then(trava).catch(trava);else trava()}
+function down(k){tela();if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A){ac=new A();tocar()}}
  if(ac)ac.resume();if(k==' '&&!keys[k])action();keys[k]=1}
 addEventListener('keydown',e=>{if(e.key==' '||e.key.startsWith('Arrow')){e.preventDefault();down(e.key)}});
 addEventListener('keyup',e=>keys[e.key]=0);
